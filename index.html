@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Turnaround Check V1.07</title>
-
-
-
+<title>RAMPAPP | Aero AI </title>
         <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content=" RAMPAPP | Aero AI">
@@ -339,6 +336,9 @@ textarea.ta:focus{border-color:#3b82f6}
 .pers-mixta-row.visible{display:flex}
 .pers-mixta-row select{width:100%;padding:8px;background:rgba(10,17,35,.7);border:1px solid rgba(59,130,246,.18);border-radius:8px;color:#fff;font-size:11px;font-family:inherit}
 .pers-mixta-lbl{color:#64748b;font-size:9px;display:block;margin-bottom:3px}
+.pers-jornada-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:5px 11px;border-radius:7px;margin-bottom:2px}
+.pers-jornada-badge.diurna{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.28)}
+.pers-jornada-badge.nocturna{background:rgba(99,102,241,.14);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
 .pers-alert-nostart{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.32);border-radius:7px;padding:6px 9px;color:#fca5a5;font-size:10.5px;font-weight:700;margin-top:6px;margin-bottom:2px;text-align:center}
 /* Fleet list */
 .fleet-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(18,28,52,.5);border:1px solid rgba(59,130,246,.1);border-radius:10px;margin-bottom:7px}
@@ -429,7 +429,7 @@ textarea.ta:focus{border-color:#3b82f6}
         <option value="AV">Avianca</option><option value="IB">Iberia</option>
         <option value="MX">Breeze</option><option value="F9">Frontier</option>
         <option value="TS">Air Transat</option><option value="B6">Jetblue</option>
-        <option value="D0">DHL</option><option value="CG">Cargo</option>
+        <option value="D0">DHL</option><option value="BA">British Airways</option>
       </select>
     </div>
   </div>
@@ -657,9 +657,30 @@ textarea.ta:focus{border-color:#3b82f6}
           
     <div id="finalPendingWarn" style="display:none;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:10px;padding:11px 13px;margin-bottom:14px;color:#fcd34d;font-size:12px;line-height:1.5"></div>
 
+    <!-- v2.3: Revisión de horas extra y declaración del inspector -->
+    <div id="otReviewBox" style="background:rgba(239,68,68,.05);border:2px solid rgba(239,68,68,.3);border-radius:12px;padding:14px;margin-bottom:14px">
+      <div style="color:#fca5a5;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">⏱️ Revisión de Personal y Horas Extra</div>
+      <div id="otReviewBody" style="color:#94a3b8;font-size:12px">Cargando revisión…</div>
+      <div style="margin-top:12px;padding:11px 12px;border-radius:9px;background:rgba(127,29,29,.35);border:1px solid rgba(239,68,68,.45);color:#fecaca;font-size:11.5px;line-height:1.55">
+        <strong style="color:#fff">⚖️ AVISO IMPORTANTE.</strong> Las horas extra se validan automáticamente contra los escaneos de credencial, la hora del servidor y los checkpoints de cada vuelo. Registrar personas que no trabajaron el vuelo, omitir el escaneo de personal, registrar más de un Supervisor o Encargado, o solicitar horas extra no laboradas se considera una <strong>falta grave</strong>. Será reportado a Recursos Humanos y puede dar lugar a <strong>sanciones disciplinarias</strong> según el Reglamento Interno de Trabajo. Cada registro queda guardado con su usuario, hora y evidencia fotográfica.
+      </div>
+    </div>
+
+    <!-- v2.3: Estado de salida del vuelo (obligatorio) -->
+    <div id="salidaBox" style="background:rgba(59,130,246,.05);border:2px solid rgba(59,130,246,.3);border-radius:12px;padding:14px;margin-bottom:14px">
+      <div style="color:#93c5fd;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">🛫 El vuelo está saliendo… <span style="color:#f87171">*</span></div>
+      <div style="color:#64748b;font-size:11px;margin-bottom:10px">Selección obligatoria antes de cerrar el reporte.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button type="button" class="salida-opt" id="salidaATiempo" onclick="pickSalida('A TIEMPO')" style="padding:12px 8px;border-radius:10px;border:2px solid rgba(148,163,184,.25);background:rgba(10,17,35,.6);color:#cbd5e1;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer">✅ A tiempo</button>
+        <button type="button" class="salida-opt" id="salidaDelay" onclick="pickSalida('DELAY')" style="padding:12px 8px;border-radius:10px;border:2px solid rgba(148,163,184,.25);background:rgba(10,17,35,.6);color:#cbd5e1;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer">⏰ Delay (retrasado)</button>
+      </div>
+      <div id="salidaWarn" style="display:none;margin-top:10px;padding:9px 11px;border-radius:8px;background:rgba(245,158,11,.1);border-left:3px solid #f59e0b;color:#fde68a;font-size:11.5px;line-height:1.45"></div>
+    </div>
+
     <!-- Confirmation -->
     <div style="background:rgba(16,185,129,.04);border:2px solid rgba(16,185,129,.25);border-radius:12px;padding:14px;margin-bottom:14px">
       <div style="color:#6ee7b7;font-size:13px;font-weight:700;margin-bottom:8px">¿Confirmar cierre del reporte?</div>
+      <div style="color:#cbd5e1;font-size:11.5px;line-height:1.55;margin-bottom:10px;padding:9px 11px;border-radius:8px;background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.18)">📝 <strong style="color:#fff">Al confirmar y cerrar el reporte</strong>, acepto y declaro que escaneé a todo el personal que trabajó en este vuelo, que la información registrada es verdadera y que leí las advertencias de horas extra.</div>
       <div style="color:#64748b;font-size:12px;line-height:1.55;margin-bottom:12px">Al finalizar, el reporte quedará cerrado, el estatus del vuelo cambiará a <strong style="color:#6ee7b7">Completado</strong> y todos los servicios quedarán documentados para facturación.</div>
       <div class="form-g">
         <label class="form-lbl">Observaciones finales (opcional)</label>
@@ -1475,15 +1496,28 @@ textarea.ta:focus{border-color:#3b82f6}
           <div class="photo-act"><button class="btn-retake" onclick="credRetake()">🔄 Retomar</button><button class="btn-confirm" onclick="credProcess()">🔎 Extraer Datos</button></div>
         </div>
         <div id="credLoadingV" class="cred-loading" style="display:none">🔎 Analizando credencial…</div>
-        <div id="credFormV" style="display:none">
+<div id="credFormV" style="display:none">
           <div class="cred-confirm-row">
             <input type="text" id="credNombre" placeholder="Nombre completo">
             <input type="text" id="credCedula" placeholder="Cédula / ID">
             <input type="text" id="credEmpresa" placeholder="Empresa">
             <input type="text" id="credVigencia" placeholder="Vigencia (dd/mm/aaaa)">
             <input type="text" id="credNumCred" placeholder="No. Credencial">
+            <select id="credPosicionRol" style="padding:9px 11px;background:rgba(18,28,52,.8);border:1px solid rgba(139,92,246,.25);border-radius:8px;color:#fff;font-size:12px;font-family:inherit">
+              <option value="">— Posición/Rol en rampa —</option>
+              <option value="Supervisor">Supervisor</option>
+              <option value="Encargado">Encargado</option>
+              <option value="Alero">Alero</option>
+              <option value="Operador">Operador</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Toilet">Toilet</option>
+              <option value="Agua">Agua</option>
+              <option value="Agente Rampa">Agente Rampa</option>
+              <option value="Counter">Counter</option>
+              <option value="Rayos X">Rayos X</option>
+            </select>
           </div>
-          <button class="btn-action purple" onclick="credConfirmAdd()">➕ Agregar al Vuelo</button>
+          <button class="btn-action purple" id="credAddBtn" onclick="credConfirmAdd()">➕ Agregar al Vuelo</button>
         </div>
         <button class="btn-start-cam" id="credStartBtn" onclick="credStartCam()">📷 Escanear Credencial</button>
       </div>
@@ -1497,8 +1531,8 @@ textarea.ta:focus{border-color:#3b82f6}
 
 <!-- ═══════════ SCRIPTS ═══════════ -->
 <script>
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwbRGQn8wHlGnvNrtO0f6h6ZXyVTa2l0vbOh0iVzni-j7p8MDa0FfJ4YMyIWcXghHvy/exec';
-const ANAMES={'DL':'Delta','WN':'Southwest','UA':'United','VB':'Viva Aerobus','AA':'American Airlines','WS':'Westjet','E9':'Iberojet','PO':'Porter','AV':'Avianca','IB':'Iberia','MX':'Breeze','F9':'Frontier','TS':'Air Transat','B6':'Jetblue','D0':'DHL','CG':'Cargo'};
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxCnhIEXg9cJiRf07hq5LtYxrLs2LQ0XB61PJgFVPx6zcT-7mpSiSE-jobbeBb3f8yr/exec';
+const ANAMES={'DL':'Delta','WN':'Southwest','UA':'United','VB':'Viva Aerobus','AA':'American Airlines','WS':'Westjet','E9':'Iberojet','PO':'Porter','AV':'Avianca','IB':'Iberia','MX':'Breeze','F9':'Frontier','TS':'Air Transat','B6':'Jetblue','D0':'DHL','BA':'British Airways'};
 
 // ── STATE ──
 let U={username:'',role:'Inspector'};
@@ -1508,13 +1542,34 @@ let camStream=null,camTSint=null;
 let mSess=[],mPrevPhoto=null,mPrevTS=null;
 let alertInt=null;
 let _plantaExtraMin=0, noAirlineSupervisorFlag=false, firmaFinalData=null, _sigPadsInit=false;
-const LIMITE_MIN_PLANTA=60, TARIFA_POR_MINUTO_PLANTA=5;
-const LIMITE_MIN_AC=60, TARIFA_POR_MINUTO_AC=5;  
+
+// ── REGLAS DE TIEMPO EXCEDIDO POR AEROLÍNEA ──
+// mode:'flat'    → cargo único fijo al superar el límite
+// mode:'bracket' → se cobra "tarifa" por cada bloque de "bracketMin" minutos excedidos
+const EXCESS_RULES = {
+  'UA': { limiteMin:60,  planta:{mode:'flat',    tarifa:75  }, ac:{mode:'flat',    tarifa:120 } },
+  'AA': { limiteMin:60,  planta:{mode:'flat',    tarifa:65  }, ac:{mode:'flat',    tarifa:100 } },
+  'IB': { limiteMin:85,  planta:{mode:'flat',    tarifa:90  }, ac:{mode:'flat',    tarifa:90  } },
+  'DL': { limiteMin:80,  planta:{mode:'flat',    tarifa:100 }, ac:{mode:'flat',    tarifa:150 } },
+  'WN': { limiteMin:120, planta:{mode:'bracket', tarifa:45, bracketMin:30}, ac:{mode:'bracket', tarifa:75, bracketMin:30} },
+  'E9': { limiteMin:90,  planta:{mode:'flat',    tarifa:90  }, ac:{mode:'flat',    tarifa:90  } },
+  'PO': { limiteMin:60,  planta:{mode:'flat',    tarifa:80  }, ac:{mode:'flat',    tarifa:150 } },
+};
+// Aerolíneas sin regla (Westjet, Jetblue, Air Transat, DHL, Cargo, Viva Aerobus…)
+// no generan cargo automático por tiempo excedido.
+function getExcessRule(){ return EXCESS_RULES[sA] || null; }
+function calcExcessAmount(sub, exceso){
+  if(sub.mode==='bracket'){
+    const brackets=Math.ceil(exceso/(sub.bracketMin||30));
+    return brackets*sub.tarifa;
+  }
+  return sub.tarifa;
+} 
 const sigState={}; 
 let chatTarget='',chatTargetClass='',chatMsgStore={};
 let eqSolTipo='',urgVal='';
 
-  const POSICIONES_RAMPA=['Supervisor','Encargado','Alero','Operador','Limpieza','Toilet','Agua'];
+  const POSICIONES_RAMPA=['Supervisor','Encargado','Alero','Operador','Limpieza','Toilet','Agua','Agente Rampa','Counter','Rayos X'];
 
 // Fleet state
 let flota=[
@@ -1547,12 +1602,9 @@ const PRESETS={
 const BALERTS=[
   {key:'planta_electrica',label:'Planta Eléctrica',warn:7,crit:12},
   {key:'aire_acondicionado_grupo',label:'A/C',warn:7,crit:12},
-  {key:'banda',label:'Banda',warn:10,crit:15},
-  {key:'escalera',label:'Escalera',warn:10,crit:15},
   {key:'inicia_carga_maleta',label:'1ra Maleta',warn:15,crit:22},
   {key:'inicia_carga',label:'Inicia Carga',warn:15,crit:22},
   {key:'waste_water',label:'Waste & Water',warn:20,crit:30},
-  {key:'limpieza_grupo',label:'Limpieza Cabina',warn:25,crit:35},
   {key:'cierre_bines',label:'Cierre Bines',warn:55,crit:65},
   {key:'push_back',label:'Push Back',warn:60,crit:75},
 ];
@@ -1574,15 +1626,16 @@ const QS={
     {key:'inicio_fod',label:'Inicio FOD',emoji:'🔍'},
     {key:'beacon_off',label:'Beacon OFF',emoji:'🚨'},
     {key:'360_inicio',label:'360° Aeronave — Inicio',emoji:'🔄',type:'multi_photo'},
-    {key:'planta_electrica',label:'Planta Eléctrica',emoji:'⚡',optional:true,type:'planta'},
-    {key:'aire_acondicionado_grupo',label:'Aire Acondicionado (Inicio + Fin)',emoji:'❄️',optional:true,type:'cargo_group',subs:['inicio','fin'],subLabels:['Aire Acondicionado','Finaliza Aire Acondicionado']},
+    {key:'planta_conecta',label:'Planta Eléctrica — Conecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'conecta',allowSkip:true},
+    {key:'planta_desconecta',label:'Planta Eléctrica — Desconecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'desconecta'},
+    {key:'ac_inicio',label:'Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'inicio',allowSkip:true},
+    {key:'ac_fin',label:'Finaliza Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'fin'},
     {key:'banda',label:'Banda',emoji:'📦'},
     {key:'escalera',label:'Escalera',emoji:'🪜',optional:true},
-    {key:'carga_grupo',label:'Carga (Descarga + Carga)',emoji:'🛄',type:'cargo_group',subs:['inicia_descarga_carga','finaliza_descarga_carga','inicia_carga_carga','finaliza_carga_carga'],subLabels:['Inicia Descarga Carga','Finaliza Descarga Carga','Inicia Carga Carga','Finaliza Carga Carga']},
+    {key:'carga_grupo',label:'Carga (Descarga + Carga)',emoji:'🛄',type:'cargo_group',subs:['inicia_descarga_carga','finaliza_descarga_carga','inicia_carga_carga','finaliza_carga_carga'],subLabels:['Inicia Descarga Carga','Finaliza Descarga Carga','Inicia Carga Carga','Finaliza Carga Carga']},    
     {key:'waste_water',label:'Waste & Water',emoji:'💧',type:'waste_water'},
     {key:'equipaje_grupo',label:'Equipaje (Descarga + Carga)',emoji:'🧳',type:'cargo_group',subs:['inicia_descarga_eq','finaliza_descarga_eq','inicia_carga_eq','finaliza_carga_eq'],subLabels:['Inicia Descarga Equipaje','Finaliza Descarga Equipaje','Inicia Carga Equipaje','Finaliza Carga Equipaje']},
     {key:'limpieza_grupo',label:'Limpieza de Cabina',emoji:'🧹',type:'limpieza_group'},
-    {key:'fod_grupo',label:'FOD (1er · 2do · 3er)',emoji:'🔍',type:'fod_group'},
     {key:'ultimo_viaje_carreta',label:'Último Viaje Carreta',emoji:'🚚'},
     {key:'towbar',label:'Towbar',emoji:'🔧'},
     {key:'cierre_bines',label:'Cierre Bines',emoji:'🚪',type:'bines_group'},
@@ -1595,14 +1648,15 @@ const QS={
     {key:'fod',label:'FOD',emoji:'🔍'},
     {key:'beacon_off',label:'Beacon OFF',emoji:'🚨'},
     {key:'360_inicio',label:'360° Aeronave — Inicio',emoji:'🔄',type:'multi_photo'},
-    {key:'planta_electrica',label:'Planta Eléctrica',emoji:'⚡',optional:true,type:'planta'},
-    {key:'aire_acondicionado_grupo',label:'Aire Acondicionado (Inicio + Fin)',emoji:'❄️',optional:true,type:'cargo_group',subs:['inicio','fin'],subLabels:['Aire Acondicionado','Finaliza Aire Acondicionado']},
+{key:'planta_conecta',label:'Planta Eléctrica — Conecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'conecta',allowSkip:true},
+    {key:'planta_desconecta',label:'Planta Eléctrica — Desconecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'desconecta'},
+    {key:'ac_inicio',label:'Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'inicio',allowSkip:true},
+    {key:'ac_fin',label:'Finaliza Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'fin'},
     {key:'banda',label:'Banda',emoji:'📦'},
     {key:'escalera',label:'Escalera',emoji:'🪜',optional:true},
     {key:'equipaje_grupo',label:'Equipaje (Descarga)',emoji:'🧳',type:'cargo_group',subs:['inicia_descarga_eq','finaliza_descarga_eq'],subLabels:['Inicia Descarga Equipaje','Finaliza Descarga Equipaje']},
     {key:'waste_water',label:'Waste & Water',emoji:'💧',type:'waste_water'},
     {key:'limpieza_grupo',label:'Limpieza de Cabina',emoji:'🧹',type:'limpieza_group'},
-    {key:'fod_grupo',label:'FOD (1er · 2do)',emoji:'🔍',type:'fod_group',subs:['fod_1','fod_2'],subLabels:['1er FOD','2do FOD']},
     {key:'ultimo_viaje_carreta',label:'Último Viaje Carreta',emoji:'🚚'},
     {key:'cierre_bines',label:'Cierre Bines',emoji:'🚪',type:'bines_group'},
     {key:'360_fin',label:'360° Aeronave — Fin',emoji:'🔄',type:'multi_photo'},
@@ -1613,13 +1667,14 @@ const QS={
     {key:'briefing',label:'Briefing',emoji:'⚡',type:'briefing'},
     {key:'fod',label:'FOD',emoji:'🔍'},
     {key:'avion_posicion',label:'Avión en Posición',emoji:'✈️'},
-    {key:'planta_electrica',label:'Planta Eléctrica',emoji:'⚡',optional:true,type:'planta'},
-    {key:'aire_acondicionado_grupo',label:'Aire Acondicionado (Inicio + Fin)',emoji:'❄️',optional:true,type:'cargo_group',subs:['inicio','fin'],subLabels:['Aire Acondicionado','Finaliza Aire Acondicionado']},
+    {key:'planta_conecta',label:'Planta Eléctrica — Conecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'conecta',allowSkip:true},
+    {key:'planta_desconecta',label:'Planta Eléctrica — Desconecta',emoji:'⚡',optional:true,type:'gpu_sub',dataKey:'planta_electrica',sub:'desconecta'},
+    {key:'ac_inicio',label:'Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'inicio',allowSkip:true},
+    {key:'ac_fin',label:'Finaliza Aire Acondicionado',emoji:'❄️',optional:true,type:'gpu_sub',dataKey:'aire_acondicionado_grupo',sub:'fin'},
     {key:'banda',label:'Banda',emoji:'📦'},
     {key:'escalera',label:'Escalera',emoji:'🪜',optional:true},
     {key:'equipaje_carga_grupo',label:'Carga + Equipaje',emoji:'🛄',type:'cargo_group',subs:['inicia_carga_eq','finaliza_carga_eq','inicia_carga_carga','finaliza_carga_carga'],subLabels:['Inicia Carga Equipaje','Finaliza Carga Equipaje','Inicia Carga Carga','Finaliza Carga Carga']},
     {key:'waste_water',label:'Waste & Water',emoji:'💧',optional:true,type:'waste_water'},
-    {key:'fod_grupo',label:'FOD (1er · 2do)',emoji:'🔍',type:'fod_group',subs:['fod_1','fod_2'],subLabels:['1er FOD','2do FOD']},
     {key:'towbar',label:'Towbar',emoji:'🔧'},
     {key:'cierre_bines',label:'Cierre Bines',emoji:'🚪',type:'bines_group'},
     {key:'360_fin',label:'360° Aeronave — Fin',emoji:'🔄',type:'multi_photo'},
@@ -1702,12 +1757,10 @@ const QS={
   if (rep.seguridad) segData = rep.seguridad;
 
   // 7. Ir directo a la pantalla de inspección
-  document.getElementById('bottomBar').style.display = 'flex';
   document.getElementById('stepLabel').textContent =
     `${ANAMES[sA] || sA} · ${sT} · ${sF} ✦ RETOMADO`;
 
 renderFlightBar();
-  renderMissions();
   loadPersonalForFlight();
   showSC('sI');
 
@@ -1784,6 +1837,7 @@ function calcPlantaExtra(){
   const con=ph.find(p=>p.sub==='conecta');
   const des=ph.find(p=>p.sub==='desconecta');
   if(!con||!des)return null;
+  if(con.noAplica||des.noAplica)return null;
   const mins=Math.round((new Date(des.timestamp)-new Date(con.timestamp))/60000);
   return {mins, conTs:con.timestamp, desTs:des.timestamp};
 }
@@ -1793,45 +1847,52 @@ function calcACExtra(){
   const ini=ph.find(p=>p.sub==='inicio');
   const fin=ph.find(p=>p.sub==='fin');
   if(!ini||!fin)return null;
+  if(ini.noAplica||fin.noAplica)return null;
   const mins=Math.round((new Date(fin.timestamp)-new Date(ini.timestamp))/60000);
   return {mins, iniTs:ini.timestamp, finTs:fin.timestamp};
 }
 
-// Calcula y agrega (o quita si ya no aplica) los cargos automáticos de
-// Planta Eléctrica y Aire Acondicionado en la lista de facturación.
 function autoAddExcessCharges(){
-  // Limpia cargos automáticos previos para recalcular siempre con datos frescos
   billingItems=billingItems.filter(i=>i.type!=='planta_extra_auto' && i.type!=='ac_extra_auto');
+
+  const rule=getExcessRule();
+  const plantaBox=document.getElementById('plantaChargeBox');
+  const acBox=document.getElementById('acChargeBox');
+
+  if(!rule){
+    plantaBox.style.display='none';
+    acBox.style.display='none';
+    renderBillingList();updateSvcBadge();
+    return;
+  }
 
   // ── Planta Eléctrica ──
   const planta=calcPlantaExtra();
-  const plantaBox=document.getElementById('plantaChargeBox');
-  if(planta && planta.mins>LIMITE_MIN_PLANTA){
-    const exceso=planta.mins-LIMITE_MIN_PLANTA;
-    const monto=exceso*TARIFA_POR_MINUTO_PLANTA;
-    billingItems.push({type:'planta_extra_auto',icon:'⚡',name:'Planta Eléctrica — Tiempo Adicional',detail:`${exceso} min excedentes × $${TARIFA_POR_MINUTO_PLANTA.toFixed(2)} (Total conectada: ${planta.mins} min)`,amount:monto,timestamp:fmt(new Date())});
+  if(planta && planta.mins>rule.limiteMin){
+    const exceso=planta.mins-rule.limiteMin;
+    const monto=calcExcessAmount(rule.planta,exceso);
+    billingItems.push({type:'planta_extra_auto',icon:'⚡',name:'Planta Eléctrica — Tiempo Adicional',detail:`${exceso} min excedentes sobre el límite de ${rule.limiteMin} min (Total conectada: ${planta.mins} min)`,amount:monto,hideAmount:true,timestamp:fmt(new Date())});
     plantaBox.style.display='block';
-    document.getElementById('plantaChargeText').innerHTML=`La planta eléctrica estuvo conectada <strong>${planta.mins} minutos</strong> (Conecta: ${fmt(new Date(planta.conTs))} → Desconecta: ${fmt(new Date(planta.desTs))}).<br>Exceso sobre el límite de ${LIMITE_MIN_PLANTA} min: <strong>${exceso} minutos</strong> — <strong>$${monto.toFixed(2)}</strong> agregado automáticamente a facturación.`;
+    document.getElementById('plantaChargeText').innerHTML=`La planta eléctrica estuvo conectada <strong>${planta.mins} minutos</strong> (Conecta: ${fmt(new Date(planta.conTs))} → Desconecta: ${fmt(new Date(planta.desTs))}).<br>Exceso sobre el límite de ${rule.limiteMin} min: <strong>${exceso} minutos</strong>. Se agregó un cargo aplicable a facturación.`;
   }else{
     plantaBox.style.display='none';
   }
 
   // ── Aire Acondicionado ──
   const ac=calcACExtra();
-  const acBox=document.getElementById('acChargeBox');
-  if(ac && ac.mins>LIMITE_MIN_AC){
-    const exceso=ac.mins-LIMITE_MIN_AC;
-    const monto=exceso*TARIFA_POR_MINUTO_AC;
-    billingItems.push({type:'ac_extra_auto',icon:'❄️',name:'Aire Acondicionado — Tiempo Adicional',detail:`${exceso} min excedentes × $${TARIFA_POR_MINUTO_AC.toFixed(2)} (Total: ${ac.mins} min)`,amount:monto,timestamp:fmt(new Date())});
+  if(ac && ac.mins>rule.limiteMin){
+    const exceso=ac.mins-rule.limiteMin;
+    const monto=calcExcessAmount(rule.ac,exceso);
+    billingItems.push({type:'ac_extra_auto',icon:'❄️',name:'Aire Acondicionado — Tiempo Adicional',detail:`${exceso} min excedentes sobre el límite de ${rule.limiteMin} min (Total: ${ac.mins} min)`,amount:monto,hideAmount:true,timestamp:fmt(new Date())});
     acBox.style.display='block';
-    document.getElementById('acChargeText').innerHTML=`El aire acondicionado estuvo activo <strong>${ac.mins} minutos</strong> (Inicio: ${fmt(new Date(ac.iniTs))} → Fin: ${fmt(new Date(ac.finTs))}).<br>Exceso sobre el límite de ${LIMITE_MIN_AC} min: <strong>${exceso} minutos</strong> — <strong>$${monto.toFixed(2)}</strong> agregado automáticamente a facturación.`;
+    document.getElementById('acChargeText').innerHTML=`El aire acondicionado estuvo activo <strong>${ac.mins} minutos</strong> (Inicio: ${fmt(new Date(ac.iniTs))} → Fin: ${fmt(new Date(ac.finTs))}).<br>Exceso sobre el límite de ${rule.limiteMin} min: <strong>${exceso} minutos</strong>. Se agregó un cargo aplicable a facturación.`;
   }else{
     acBox.style.display='none';
   }
 
   renderBillingList();
   updateSvcBadge();
-}        
+}     
 // Helper: convierte un label a slug de clave
 function _slugify(str) {
   return String(str)
@@ -1855,8 +1916,12 @@ function resolveRestoredCP(cp){
   const n   = _normLbl(raw);
 
   // 1. Match exacto contra CPS
+// 1. Match exacto contra CPS
   let def = CPS.find(c => _normLbl(c.label) === n);
-  if (def) return { key: def.key, sub: cp.sub || undefined, emoji: def.emoji };
+  if (def) {
+    if (def.type === 'gpu_sub') return { key: def.dataKey, sub: def.sub, emoji: def.emoji };
+    return { key: def.key, sub: cp.sub || undefined, emoji: def.emoji };
+  }
 
   // 2. Multi-foto 360°: "360° Aeronave — Inicio #2"
   const mm = raw.match(/^(.*)\s#\d+\s*$/);
@@ -1866,13 +1931,17 @@ function resolveRestoredCP(cp){
   }
 
   // 3. Planta Eléctrica — Conecta / Desconecta / Desconecta (auto)
+// 3. Planta Eléctrica — Conecta / Desconecta / Desconecta (auto)
   if (n.startsWith('planta electrica')) {
-    const p = CPS.find(c => c.key === 'planta_electrica');
-    if (p) {
-      const sub = /desconecta/.test(n) ? 'desconecta'
-                : /conecta/.test(n)    ? 'conecta' : undefined;
-      return { key: 'planta_electrica', sub, emoji: p.emoji };
-    }
+    const sub = /desconecta/.test(n) ? 'desconecta'
+              : /conecta/.test(n)    ? 'conecta' : undefined;
+    if (sub) return { key: 'planta_electrica', sub, emoji: '⚡' };
+  }
+
+  // 3b. Aire Acondicionado / Finaliza Aire Acondicionado (incl. auto)
+  if (n.startsWith('aire acondicionado') || n.startsWith('finaliza aire acondicionado')) {
+    const sub = /finaliza/.test(n) ? 'fin' : 'inicio';
+    return { key: 'aire_acondicionado_grupo', sub, emoji: '❄️' };
   }
 
   // 4. Grupos con subs/subLabels definidos (carga, equipaje, FOD de RON…)
@@ -1986,12 +2055,12 @@ function startInsp(){
   if(!numRx.test(origen)){alert('Vuelo Origen: ingrese 3 o 4 dígitos numéricos');return}
   if(!numRx.test(destino)){alert('Vuelo Destino: ingrese 3 o 4 dígitos numéricos');return}
   if(!pos){alert('Seleccione la posición de la aeronave');return}
-  sOrigen=origen;sDestino=destino;sPosicion=pos;sF=`${origen}/${destino}`;fTS=new Date().toISOString();
+sOrigen=origen;sDestino=destino;sPosicion=pos;sF=`${origen}/${destino}`;fTS=new Date().toISOString();
   CPS=QS[sT]||[];photos={};beaconOff=null;incData=null;segData=null;
+  personalVuelo=[];  // limpia cualquier personal de un vuelo/operación anterior
   clearAlerts();showSC('sI');
-  document.getElementById('bottomBar').style.display='flex';
   document.getElementById('stepLabel').textContent=`${ANAMES[sA]||sA} · ${sT} · ${sF}`;
-renderFlightBar();renderMissions();loadPersonalForFlight();
+renderFlightBar();renderPersonalTable();renderMissions();loadPersonalForFlight();
 }
 
   
@@ -2002,19 +2071,70 @@ function renderFlightBar(){
   document.getElementById('flightBar').innerHTML=`<span class="flight-badge">${ANAMES[sA]||sA}</span><span class="flight-info-t">${tl[sT]||sT}</span><span class="flight-info-t" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);padding:2px 7px;border-radius:5px;color:#60a5fa;font-size:11px">📍 ${sPosicion}</span><span class="flight-num">✈️ ${sF}</span><span class="flight-info-t" id="bTimer" style="margin-left:auto;font-size:11px"></span>`;
 }
 
-// ── MISSIONS ──
-function renderMissions(){
+// v2.3: recordatorio NO bloqueante — escanear a TODO el personal del vuelo
+function personalBannerHtml(){
+  const n=(personalVuelo||[]).length;
+  return `<div onclick="openPersonalGate()" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:10px;background:${n?'rgba(139,92,246,.08)':'rgba(245,158,11,.08)'};border:1px solid ${n?'rgba(139,92,246,.25)':'rgba(245,158,11,.3)'}">
+    <span style="font-size:20px">🪪</span>
+    <div style="flex:1;font-size:11.5px;line-height:1.45;color:#cbd5e1"><strong style="color:#fff">${n} persona${n===1?'':'s'} escaneada${n===1?'':'s'}.</strong> Es obligatorio escanear a TODO el personal. La persona que no se escanea está ausente.</div>
+    <span style="color:#c4b5fd;font-size:11px;font-weight:700">Escanear ›</span>
+  </div>`;
+}
+// (compuerta anterior, ya no se usa)
+function personalGateMet(){
+  const count = (personalVuelo||[]).length;
+  return count>=4;
+}
+function openPersonalGate(){
+  openM('mEquip');
+  document.querySelectorAll('.eq-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.eq-panel').forEach(p=>p.classList.remove('active'));
+  const personalTab=document.querySelector('.equip-tabs .eq-tab');
+  if(personalTab)personalTab.classList.add('active');
+  document.getElementById('ep-personal').classList.add('active');
+}
+function renderPersonalGateCard(){
   const list=document.getElementById('missionList');
-  const done=CPS.filter(cp=>photos[cp.key]&&photos[cp.key].length>0).length;
+  if(!list)return;
+  document.getElementById('bottomBar').style.display='none';
+  document.getElementById('progressBar').style.width='0%';
+  document.getElementById('missHdr').textContent='🪪 Personal Requerido';
+  const tk=document.getElementById('alertTicker');if(tk)tk.className='alert-ticker';
+  const count=(personalVuelo||[]).length;
+  list.innerHTML=`
+    <div class="card-glass" style="text-align:center">
+      <div style="font-size:40px;margin-bottom:8px">🪪</div>
+      <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:6px">Registro de Personal Requerido</div>
+      <div style="color:#94a3b8;font-size:12px;line-height:1.6;margin-bottom:14px">
+        Antes de iniciar los checkpoints debe escanear la credencial de al menos <strong style="color:#fff">4 colaboradores</strong>.
+      </div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px">
+        <div><div style="font-size:22px;font-weight:800;color:${count>=4?'#34d399':'#fbbf24'}">${count}/4</div><div style="font-size:10px;color:#64748b">Personal</div></div>
+      </div>
+      <button class="btn-next" style="width:100%" onclick="openPersonalGate()">🪪 Escanear Personal</button>
+    </div>`;
+}
+
+// ── MISSIONS ──
+function cpIsDone(cp){
+  if(cp.type==='gpu_sub') return !!(photos[cp.dataKey] && photos[cp.dataKey].some(p=>p.sub===cp.sub));
+  return !!(photos[cp.key] && photos[cp.key].length>0);
+}
+
+function renderMissions(){
+  // v2.3: sin compuerta. Se debe escanear a TODO el personal, pero no se bloquea la operación.
+  const list=document.getElementById('missionList');
+  document.getElementById('bottomBar').style.display='flex';
+  const done=CPS.filter(cp=>cpIsDone(cp)).length;
   document.getElementById('progressBar').style.width=`${Math.round((done/CPS.length)*100)}%`;
   document.getElementById('missHdr').textContent=`Misiones: ${done}/${CPS.length} completadas`;
-  list.innerHTML=CPS.map((cp,i)=>{
-    const isDone=cp.type==='cargo_group'||cp.type==='waste_water'||cp.type==='planta'||cp.type==='limpieza_group'||cp.type==='fod_group'||cp.type==='bines_group'
-      ?(photos[cp.key]&&photos[cp.key].length>0)
-      :!!(photos[cp.key]&&photos[cp.key].length>0);
-    const prevDone=i===0||CPS.slice(0,i).every(c=>photos[c.key]&&photos[c.key].length>0)||(CPS[i-1]&&photos[CPS[i-1].key]);
+  list.innerHTML=personalBannerHtml()+CPS.map((cp,i)=>{
+    const isDone=cpIsDone(cp);
+    const prevDone=i===0||CPS.slice(0,i).every(c=>cpIsDone(c));
     const isActive=!isDone&&prevDone;
-    const alertCfg=beaconOff?BALERTS.find(a=>a.key===cp.key):null;
+    const alertLookupKey=cp.type==='gpu_sub'?cp.dataKey:cp.key;
+    const alertEligible=cp.type!=='gpu_sub'||cp.sub==='conecta'||cp.sub==='inicio';
+    const alertCfg=(beaconOff&&alertEligible)?BALERTS.find(a=>a.key===alertLookupKey):null;
     let aState='',aMin=0;
     if(alertCfg&&!isDone){aMin=Math.floor((Date.now()-beaconOff.getTime())/60000);if(aMin>=alertCfg.crit)aState='crit';else if(aMin>=alertCfg.warn)aState='warn'}
     let cls='mi';
@@ -2023,10 +2143,18 @@ function renderMissions(){
     if(cp.key==='beacon_off')cls+=' beacon-item';
     if(aState==='warn')cls+=' warn-alert';
     if(aState==='crit')cls+=' crit-alert';
-    const pc=isDone?(photos[cp.key].filter(p=>p.photo).length):0;
-    const ts=isDone&&photos[cp.key][0]?photos[cp.key][0].timestamp:'';
+    let pc=0,ts='',isNoAplica=false;
+    if(isDone){
+      if(cp.type==='gpu_sub'){
+        const entry=photos[cp.dataKey].find(p=>p.sub===cp.sub);
+        if(entry){pc=entry.photo?1:0;ts=entry.timestamp;isNoAplica=!!entry.noAplica}
+      }else{
+        pc=photos[cp.key].filter(p=>p.photo).length;
+        ts=photos[cp.key][0]?photos[cp.key][0].timestamp:'';
+      }
+    }
     let meta='';
-    if(isDone&&ts)meta+=`<span class="mi-time">⏰ ${fmt(new Date(ts))}</span>`;
+    if(isDone&&ts)meta+= isNoAplica ? `<span class="mi-time" style="color:#94a3b8">🚫 No Aplica</span>` : `<span class="mi-time">⏰ ${fmt(new Date(ts))}</span>`;
     if(isDone&&pc>1)meta+=`<span style="color:#475569;font-size:9px">📸 ${pc}</span>`;
     if(cp.optional&&!isDone)meta+=`<span class="badge-opt">Opcional</span>`;
     if(cp.type==='briefing')meta+=`<span class="badge-type">Briefing</span>`;
@@ -2039,9 +2167,36 @@ function renderMissions(){
 }
 
 // ── CHECKPOINT MODAL ──
+// Checkpoints que SÍ pueden capturarse antes del evento de inicio (Beacon OFF / Avión en Posición)
+const PRE_START_ALLOWED_KEYS = ['briefing','inicio_fod','fod','beacon_off','avion_posicion'];
+
+function isStartEventRegistered(){
+  return !!((photos['beacon_off']&&photos['beacon_off'].length>0) || (photos['avion_posicion']&&photos['avion_posicion'].length>0));
+}
+
 function openCP(idx){
-  stopCam();mSess=[];mPrevPhoto=null;mPrevTS=null;
   const cp=CPS[idx];
+
+  // ── GATE 1: nada (salvo Briefing / Inicio FOD / el evento de inicio) se
+  //    puede capturar antes de registrar Beacon OFF (o Avión en Posición) ──
+  if(!PRE_START_ALLOWED_KEYS.includes(cp.key) && !isStartEventRegistered()){
+    const startLabel = CPS.some(c=>c.key==='beacon_off') ? 'Beacon OFF' : 'Avión en Posición';
+    alert(`⚠️ Debe registrar "${startLabel}" antes de continuar con este checkpoint.`);
+    return;
+  }
+
+  // ── GATE 2: Desconecta Planta / Finaliza A.C. requieren su pareja de inicio ──
+  if(cp.type==='gpu_sub' && (cp.sub==='desconecta'||cp.sub==='fin')){
+    const pairSub = cp.sub==='desconecta' ? 'conecta' : 'inicio';
+    const pairDone = (photos[cp.dataKey]||[]).some(p=>p.sub===pairSub);
+    if(!pairDone){
+      const pairLabel = cp.dataKey==='planta_electrica' ? 'Planta Eléctrica — Conecta' : 'Aire Acondicionado';
+      alert(`⚠️ Debe registrar "${pairLabel}" antes de poder registrar "${cp.label}".`);
+      return;
+    }
+  }
+
+  stopCam();mSess=[];mPrevPhoto=null;mPrevTS=null;
   document.getElementById('mcpT').innerHTML=`${cp.emoji} ${cp.label}${cp.optional?' <span style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.22);color:#fbbf24;font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;vertical-align:middle">Opcional</span>':''}`;
   document.getElementById('mcpS').textContent=cp.key==='beacon_off'?'Avión en posición — autorizar calzado e inicio de operaciones':cp.type==='briefing'?'Seleccione los temas tratados en el briefing':cp.type==='multi_photo'?'Recorrido 360° — capture todas las vistas necesarias':'Capture foto de evidencia de este checkpoint';
   if(cp.type==='briefing')rBriefBody(document.getElementById('mcpB'),idx);
@@ -2051,7 +2206,8 @@ function openCP(idx){
   else if(cp.type==='cargo_group')rCargoGroupBody(document.getElementById('mcpB'),idx);
   else if(cp.type==='limpieza_group')rLimpiezaBody(document.getElementById('mcpB'),idx);
   else if(cp.type==='fod_group')rFodGroupBody(document.getElementById('mcpB'),idx);
-  else if(cp.type==='bines_group')rBinesBody(document.getElementById('mcpB'),idx);
+else if(cp.type==='bines_group')rBinesBody(document.getElementById('mcpB'),idx);
+  else if(cp.type==='gpu_sub')rGpuSubBody(document.getElementById('mcpB'),idx);
   else rStdBody(document.getElementById('mcpB'),idx,cp);
   openM('mCP');
 }
@@ -2235,78 +2391,96 @@ function wwConfirm(idx){
   document.getElementById('wwCamArea').style.display='none';document.getElementById('wwPrevArea').style.display='none';
   closeCP();renderMissions();setTimeout(()=>openCP(idx),200);
 }
-function wwSkip(idx){closeCP();renderMissions()}function rPlantaBody(b,idx){
+function wwSkip(idx){closeCP();renderMissions()}
+function rGpuSubBody(b,idx){
   const cp=CPS[idx];
-  const ph=photos[cp.key]||[];
-  const conectado=ph.find(p=>p.sub==='conecta');
-  const desconectado=ph.find(p=>p.sub==='desconecta');
+  const ph=photos[cp.dataKey]||[];
+  const done=ph.find(p=>p.sub===cp.sub);
+  const showSkip=!!cp.allowSkip&&!done;
   b.innerHTML=`
-  <div style="color:#64748b;font-size:11px;line-height:1.5;margin-bottom:12px">Registre los momentos de conexión y desconexión de la planta eléctrica. Si no se desconecta, se cerrará automáticamente al registrar Push Back.</div>
-  <!-- Conecta -->
-  <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 13px;margin-bottom:10px">
-    <div style="color:#6ee7b7;font-size:11px;font-weight:700;margin-bottom:8px">⚡ CONECTA PLANTA</div>
-    ${conectado?`<div style="color:#6ee7b7;font-size:12px">✅ Registrado: ${fmt(new Date(conectado.timestamp))}</div>${conectado.photo?`<img src="${conectado.photo}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-top:8px">`:''}`:`
-    <div id="plantaConCamV" style="display:none"><div class="cam-wrap"><video id="plantaConVid" autoplay playsinline></video><div class="cam-lbl">Conecta Planta</div><div class="cam-corners"><span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span></div><div class="cam-ts" id="plantaConTs">--:--:--</div></div><button class="btn-capture" onclick="plantaCapture(${idx},'conecta')">📸 Capturar</button><button class="btn-close-m" style="margin-bottom:8px" onclick="plantaStopCam('Con')">✕</button></div>
-    <div id="plantaConPrevV" style="display:none"><img class="prev-img" id="plantaConImg"><div class="prev-ts" id="plantaConPrevTs"></div><div class="photo-act"><button class="btn-retake" onclick="plantaRetake(${idx},'conecta')">🔄</button><button class="btn-confirm" onclick="plantaConfirm(${idx},'conecta')">✓ Confirmar</button></div></div>
-    <button class="btn-start-cam" id="plantaConStartBtn" onclick="plantaStartCam('Con')">📷 Registrar Conexión</button>`}
-  </div>
-  <!-- Desconecta -->
-  <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.18);border-radius:10px;padding:12px 13px;margin-bottom:10px">
-    <div style="color:#fca5a5;font-size:11px;font-weight:700;margin-bottom:8px">🔌 DESCONECTA PLANTA</div>
-    ${desconectado?`<div style="color:#fca5a5;font-size:12px">✅ Registrado: ${fmt(new Date(desconectado.timestamp))}</div>${desconectado.photo?`<img src="${desconectado.photo}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-top:8px">`:''}`:`
-    <div id="plantaDesCamV" style="display:none"><div class="cam-wrap"><video id="plantaDesVid" autoplay playsinline></video><div class="cam-lbl">Desconecta Planta</div><div class="cam-corners"><span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span></div><div class="cam-ts" id="plantaDesTs">--:--:--</div></div><button class="btn-capture" onclick="plantaCapture(${idx},'desconecta')">📸 Capturar</button><button class="btn-close-m" style="margin-bottom:8px" onclick="plantaStopCam('Des')">✕</button></div>
-    <div id="plantaDesPrevV" style="display:none"><img class="prev-img" id="plantaDesImg"><div class="prev-ts" id="plantaDesPrevTs"></div><div class="photo-act"><button class="btn-retake" onclick="plantaRetake(${idx},'desconecta')">🔄</button><button class="btn-confirm" onclick="plantaConfirm(${idx},'desconecta')">✓ Confirmar</button></div></div>
-    <button class="btn-start-cam" id="plantaDesStartBtn" onclick="plantaStartCam('Des')" ${!conectado?'disabled style="opacity:.4;pointer-events:none"':''}>📷 Registrar Desconexión</button>
-    <div style="color:#64748b;font-size:10px;margin-top:6px">💡 Si no se desconecta aquí, se cerrará automáticamente al registrar Push Back.</div>`}
-  </div>
+  ${done?`<div class="prev-strip"><div class="prev-strip-title">${done.noAplica?'🚫 Marcado como No Aplica':'✅ Ya registrado'}</div>${done.timestamp&&!done.noAplica?`<div style="color:#6ee7b7;font-size:11px;margin-top:4px">⏰ ${fmt(new Date(done.timestamp))}</div>`:''}</div>`:''}
+  ${done&&done.photo?`<img class="prev-img" src="${done.photo}">`:''}
+  <div id="gpuCamV" style="display:none"><div class="cam-wrap"><video id="gpuVid" autoplay playsinline></video><div class="cam-lbl">${cp.label}</div><div class="cam-corners"><span class="c-tl"></span><span class="c-tr"></span><span class="c-bl"></span><span class="c-br"></span></div><div class="cam-ts" id="gpuTs">--:--:--</div></div><button class="btn-capture" onclick="gpuCapture(${idx})">📸 Capturar</button><button class="btn-close-m" style="margin-bottom:9px" onclick="gpuStopCam()">✕ Cerrar Cámara</button></div>
+  <div id="gpuPrevV" style="display:none"><img class="prev-img" id="gpuPrevImg"><div class="prev-ts" id="gpuPrevTs"></div><div class="photo-act"><button class="btn-retake" onclick="gpuRetake(${idx})">🔄 Retomar</button><button class="btn-confirm" onclick="gpuConfirm(${idx})">✓ Confirmar</button></div></div>
+  <button class="btn-start-cam" id="gpuStartBtn" onclick="gpuStartCam()">📷 ${done?'Actualizar Foto':'Iniciar Cámara'}</button>
+  ${showSkip?`<button class="btn-close-m" style="margin-bottom:8px;border-color:rgba(148,163,184,.4);color:#cbd5e1" onclick="gpuMarkNoAplica(${idx})">🚫 No Requiere</button>`:''}
   <button class="btn-close-m" onclick="closeCP()">Cerrar</button>`;
 }
-let plantaSubData={};
-async function plantaStartCam(side){
-  try{
-    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-    document.getElementById(`planta${side}Vid`).srcObject=camStream;
-    document.getElementById(`planta${side}CamV`).style.display='block';
-    document.getElementById(`planta${side}StartBtn`).style.display='none';
-    camTSint=setInterval(()=>{const e=document.getElementById(`planta${side}Ts`);if(e)e.textContent=fmt(new Date())},1000);
-  }catch(e){alert('Error cámara: '+e.message)}
+let gpuPD=null,gpuTS=null;
+async function gpuStartCam(){try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});document.getElementById('gpuVid').srcObject=camStream;document.getElementById('gpuCamV').style.display='block';document.getElementById('gpuStartBtn').style.display='none';camTSint=setInterval(()=>{const e=document.getElementById('gpuTs');if(e)e.textContent=fmt(new Date())},1000)}catch(e){alert('Error cámara: '+e.message)}}
+function gpuCapture(idx){const v=document.getElementById('gpuVid');const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);gpuPD=c.toDataURL('image/jpeg',.82);gpuTS=new Date().toISOString();document.getElementById('gpuPrevImg').src=gpuPD;document.getElementById('gpuPrevTs').textContent=`⏰ ${fmt(new Date(gpuTS))}`;document.getElementById('gpuCamV').style.display='none';document.getElementById('gpuPrevV').style.display='block';stopCam()}
+function gpuRetake(idx){gpuPD=null;gpuTS=null;document.getElementById('gpuPrevV').style.display='none';gpuStartCam()}
+function gpuStopCam(){stopCam();document.getElementById('gpuCamV').style.display='none';const btn=document.getElementById('gpuStartBtn');if(btn)btn.style.display='block'}
+function gpuConfirm(idx){
+  const cp=CPS[idx];
+  if(!photos[cp.dataKey])photos[cp.dataKey]=[];
+  photos[cp.dataKey]=photos[cp.dataKey].filter(p=>p.sub!==cp.sub);
+  photos[cp.dataKey].push({checkpoint:cp.dataKey,label:cp.label,emoji:cp.emoji,photo:gpuPD,timestamp:gpuTS,sub:cp.sub});
+  saveCP(idx, cp.label, gpuTS, gpuPD, { sub: cp.sub });
+  gpuPD=null;gpuTS=null;stopCam();closeCP();renderMissions();checkComplete();
 }
-function plantaStopCam(side){stopCam();document.getElementById(`planta${side}CamV`).style.display='none';const sb=document.getElementById(`planta${side}StartBtn`);if(sb)sb.style.display='block'}
-function plantaCapture(idx,sub){
-  const side=sub==='conecta'?'Con':'Des';
-  const v=document.getElementById(`planta${side}Vid`);
-  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  plantaSubData[sub]={photo:c.toDataURL('image/jpeg',.82),ts:new Date().toISOString()};
-  document.getElementById(`planta${side}Img`).src=plantaSubData[sub].photo;
-  document.getElementById(`planta${side}PrevTs`).textContent=`⏰ ${fmt(new Date(plantaSubData[sub].ts))}`;
-  document.getElementById(`planta${side}CamV`).style.display='none';
-  document.getElementById(`planta${side}PrevV`).style.display='block';
-  stopCam();
-}
-function plantaRetake(idx,sub){const side=sub==='conecta'?'Con':'Des';delete plantaSubData[sub];document.getElementById(`planta${side}PrevV`).style.display='none';plantaStartCam(side)}
-function plantaConfirm(idx,sub){
-  const cp=CPS[idx];const d=plantaSubData[sub];if(!d)return;
-  if(!photos[cp.key])photos[cp.key]=[];
-  // remove previous entry for this sub
-  photos[cp.key]=photos[cp.key].filter(p=>p.sub!==sub);
-  photos[cp.key].push({checkpoint:cp.key,label:`${cp.label} — ${sub==='conecta'?'Conecta':'Desconecta'}`,emoji:cp.emoji,photo:d.photo,timestamp:d.ts,sub});
-  saveCP(idx, `${cp.label} — ${sub === 'conecta' ? 'Conecta' : 'Desconecta'}`, d.ts, d.photo, { sub: sub });
-  stopCam();closeCP();renderMissions();
-  // reopen to show updated state
-  setTimeout(()=>openCP(idx),200);
-}
-// auto-close planta on push_back
-function autoClosePlanta(){
-  const pIdx=CPS.findIndex(c=>c.key==='planta_electrica');
-  if(pIdx<0)return;
-  const ph=photos['planta_electrica']||[];
-  const hasDesconecta=ph.some(p=>p.sub==='desconecta');
-  if(!hasDesconecta&&ph.some(p=>p.sub==='conecta')){
-    const ts=new Date().toISOString();
-    photos['planta_electrica'].push({checkpoint:'planta_electrica',label:'Planta Eléctrica — Desconecta (auto)',emoji:'⚡',timestamp:ts,sub:'desconecta',auto:true});
-    toast('⚡ Planta desconectada automáticamente al Push Back');
-    renderMissions();
+function gpuMarkNoAplica(idx){
+  const cp=CPS[idx];
+  if(!photos[cp.dataKey])photos[cp.dataKey]=[];
+  const ts='No Aplica';
+  photos[cp.dataKey]=photos[cp.dataKey].filter(p=>p.sub!==cp.sub);
+  photos[cp.dataKey].push({checkpoint:cp.dataKey,label:cp.label,emoji:cp.emoji,photo:null,timestamp:ts,sub:cp.sub,noAplica:true});
+  saveCP(idx, cp.label, ts, null, { sub: cp.sub, noAplica:true });
+
+  // Cierra automáticamente el checkpoint pareja (Desconecta / Fin) para que no quede pendiente
+  const pairSub = cp.sub==='conecta' ? 'desconecta' : cp.sub==='inicio' ? 'fin' : null;
+  if (pairSub) {
+    const pairCP = CPS.find(c=>c.type==='gpu_sub'&&c.dataKey===cp.dataKey&&c.sub===pairSub);
+    if (pairCP) {
+      const pairIdx = CPS.indexOf(pairCP);
+      photos[cp.dataKey]=photos[cp.dataKey].filter(p=>p.sub!==pairSub);
+      photos[cp.dataKey].push({checkpoint:cp.dataKey,label:pairCP.label,emoji:pairCP.emoji,photo:null,timestamp:ts,sub:pairSub,noAplica:true});
+      saveCP(pairIdx, pairCP.label, ts, null, { sub: pairSub, noAplica:true });
+    }
   }
+
+  toast(`🚫 ${cp.label} marcado como No Aplica`);
+  closeCP();renderMissions();checkComplete();
+}
+
+// auto-close Planta Eléctrica y Aire Acondicionado (Push Back / Posición Limpia / Finalizar Reporte)
+function autoCloseGpuAndAC(reason){
+  reason = reason || 'Cierre automático';
+  const ts = new Date().toISOString();
+  let closedAny = false;
+
+  // ── Planta Eléctrica ──
+  const pDesIdx = CPS.findIndex(c=>c.type==='gpu_sub'&&c.dataKey==='planta_electrica'&&c.sub==='desconecta');
+  if (pDesIdx >= 0) {
+    const ph = photos['planta_electrica'] || [];
+    const conEntry = ph.find(p=>p.sub==='conecta');
+    const hasRealConecta = !!(conEntry && !conEntry.noAplica);
+    const hasDesconecta = ph.some(p=>p.sub==='desconecta');
+    if (hasRealConecta && !hasDesconecta) {
+      photos['planta_electrica'].push({checkpoint:'planta_electrica',label:'Planta Eléctrica — Desconecta (auto)',emoji:'⚡',timestamp:ts,sub:'desconecta',auto:true});
+      saveCP(pDesIdx, 'Planta Eléctrica — Desconecta (auto)', ts, null, { sub: 'desconecta' });
+      toast(`⚡ Planta desconectada automáticamente (${reason})`);
+      closedAny = true;
+    }
+  }
+
+  // ── Aire Acondicionado ──
+  const acFinIdx = CPS.findIndex(c=>c.type==='gpu_sub'&&c.dataKey==='aire_acondicionado_grupo'&&c.sub==='fin');
+  if (acFinIdx >= 0) {
+    const phAC = photos['aire_acondicionado_grupo'] || [];
+    const iniEntry = phAC.find(p=>p.sub==='inicio');
+    const hasRealInicio = !!(iniEntry && !iniEntry.noAplica);
+    const hasFin = phAC.some(p=>p.sub==='fin');
+    if (hasRealInicio && !hasFin) {
+      photos['aire_acondicionado_grupo'].push({checkpoint:'aire_acondicionado_grupo',label:'Finaliza Aire Acondicionado (auto)',emoji:'❄️',timestamp:ts,sub:'fin',auto:true});
+      saveCP(acFinIdx, 'Finaliza Aire Acondicionado (auto)', ts, null, { sub: 'fin' });
+      toast(`❄️ Aire Acondicionado finalizado automáticamente (${reason})`);
+      closedAny = true;
+    }
+  }
+
+  if (closedAny) renderMissions();
+  return closedAny;
 }
 function rStdBody(b,idx,cp){
   const prev=photos[cp.key];
@@ -2322,7 +2496,7 @@ function stConfirm(idx){
   const cp=CPS[idx];if(!photos[cp.key])photos[cp.key]=[];
   photos[cp.key].push({checkpoint:cp.key,label:cp.label,emoji:cp.emoji,photo:stPD,timestamp:stTS});
   if(cp.key==='beacon_off'&&!beaconOff){beaconOff=new Date(stTS);startBeaconAlerts()}
-  if(cp.key==='push_back')autoClosePlanta();
+  if(cp.key==='push_back')autoCloseGpuAndAC('Push Back');
   saveCP(idx, cp.label, stTS, stPD);
   stPD=null;stTS=null;stopCam();closeCP();renderMissions();checkComplete();
 }
@@ -2356,7 +2530,7 @@ photos[cp.key]=mSess.map((p,i)=>({checkpoint:cp.key,label:cp.label,emoji:cp.emoj
 }
 function mDel(i){mSess.splice(i,1);rMThumbs();updMUI()}
 function mStopCam(){stopCam();document.getElementById('mCamV').style.display='none';document.getElementById('mAddA').style.display='block'}
-function mFinish(idx){if(mSess.length===0){alert('Capture al menos una foto');return}const cp=CPS[idx];photos[cp.key]=mSess.map((p,i)=>({checkpoint:cp.key,label:cp.label,emoji:cp.emoji,photo:p.photo,photoUrl:p.photoUrl||null,timestamp:p.timestamp,multiIndex:i+1,restored:p.restored}));stopCam();closeCP();renderMissions();checkComplete()}
+function mFinish(idx){if(mSess.length===0){alert('Capture al menos una foto');return}const cp=CPS[idx];photos[cp.key]=mSess.map((p,i)=>({checkpoint:cp.key,label:cp.label,emoji:cp.emoji,photo:p.photo,photoUrl:p.photoUrl||null,timestamp:p.timestamp,multiIndex:i+1,restored:p.restored}));if(cp.key==='posicion_limpia')autoCloseGpuAndAC('Posición Limpia');stopCam();closeCP();renderMissions();checkComplete()}
 // ── CAM UTILS ──
 function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}if(camTSint){clearInterval(camTSint);camTSint=null}}
 
@@ -2406,9 +2580,10 @@ function finalizeInsp(obs){
   if(segData){document.getElementById('cSegCard').style.display='block';document.getElementById('cSegContent').innerHTML=`<div class="sum-row"><span class="sum-lab">Categoría:</span><span class="sum-val">${segData.categoria}</span></div><div class="sum-row"><span class="sum-lab">Riesgo:</span><span class="sum-val">${segData.riesgo}</span></div><div class="sum-row"><span class="sum-lab">Descripción:</span><span class="sum-val">${segData.descripcion}</span></div>`}
   if(billingItems.length>0){
     document.getElementById('cSvcCard').style.display='block';
-    document.getElementById('cSvcContent').innerHTML=billingItems.map(i=>`<div class="sum-row"><span class="sum-lab">${i.icon} ${i.name}</span><span class="sum-val">$${(i.amount||0).toFixed(2)}</span></div>`).join('');
-    const gt=billingItems.reduce((s,i)=>s+(i.amount||0),0);
-    document.getElementById('cSvcTotal').textContent=`$${gt.toFixed(2)}`;
+    document.getElementById('cSvcContent').innerHTML=billingItems.map(i=>`<div class="sum-row"><span class="sum-lab">${i.icon} ${i.name}</span><span class="sum-val">${i.hideAmount?(i.detail||'Ver factura'):'$'+(i.amount||0).toFixed(2)}</span></div>`).join('');
+    const gt=billingItems.reduce((s,i)=>s+(i.hideAmount?0:(i.amount||0)),0);
+    const hasHidden=billingItems.some(i=>i.hideAmount);
+    document.getElementById('cSvcTotal').textContent=`$${gt.toFixed(2)}${hasHidden?' + excedentes':''}`;
   }
 
 if(firmaFinalData){
@@ -2589,7 +2764,17 @@ function postSync(d){
 }
 
 let personalVuelo=[];
-let credStream=null,credTSint=null,credPhotoData=null;
+let credStream=null,credTSint=null,credPhotoData=null,credScanId=null;
+
+// Determina la jornada automáticamente según la hora del registro:
+// 7:00 PM (19:00) – 4:59 AM → Nocturna
+// 5:00 AM (05:00) – 6:59 PM (18:59) → Diurna
+function getAutoJornada(date){
+  date=date||new Date();
+  const h=date.getHours();
+  if(h>=19||h<5)return 'nocturna';
+  return 'diurna';
+}
 
 async function credStartCam(){
   try{
@@ -2611,7 +2796,7 @@ function credCapture(){
   document.getElementById('credPrevV').style.display='block';
   credStopCredStream();
 }
-function credRetake(){credPhotoData=null;document.getElementById('credPrevV').style.display='none';credStartCam()}
+function credRetake(){credPhotoData=null;credScanId=null;document.getElementById('credPrevV').style.display='none';credStartCam()}
 
 async function credProcess(){
   if(!credPhotoData)return;
@@ -2624,6 +2809,7 @@ async function credProcess(){
     document.getElementById('credStartBtn').style.display='block';
     return;
   }
+  credScanId=r.scanId||null; // v2.3: comprobante de escaneo de un solo uso
   document.getElementById('credNombre').value=r.data.nombre||'';
   document.getElementById('credCedula').value=r.data.cedula||'';
   document.getElementById('credEmpresa').value=r.data.empresa||'';
@@ -2632,29 +2818,50 @@ async function credProcess(){
   document.getElementById('credFormV').style.display='block';
 }
 
-async function credConfirmAdd(){
+// v2.3: registro estricto — el servidor valida escaneo, cédula, vigencia,
+// duplicados y límite de Supervisor/Encargado ANTES de agregar a la lista.
+function resetCredUI(){
+  credPhotoData=null;credScanId=null;
+  document.getElementById('credPrevV').style.display='none';
+  document.getElementById('credLoadingV').style.display='none';
+  document.getElementById('credFormV').style.display='none';
+  ['credNombre','credCedula','credEmpresa','credVigencia','credNumCred'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('credPosicionRol').value='';
+  document.getElementById('credStartBtn').style.display='block';
+}
+function credConfirmAdd(){
+  const rolSel=document.getElementById('credPosicionRol').value;
+  if(!rolSel){alert('Seleccione la posición/rol del colaborador (Supervisor, Agente Rampa, etc.) antes de agregarlo');return}
   const persona={
     nombre:document.getElementById('credNombre').value.trim(),
     cedula:document.getElementById('credCedula').value.trim(),
     empresa:document.getElementById('credEmpresa').value.trim(),
     vigencia:document.getElementById('credVigencia').value.trim(),
     numeroCredencial:document.getElementById('credNumCred').value.trim(),
-    posicionPersona:sPosicion
+    posicionPersona:rolSel,
+    jornada:getAutoJornada()
   };
   if(!persona.nombre){alert('Ingrese al menos el nombre');return}
-  personalVuelo.push({...persona,horasExtra:0,jornada:'',horasDiurnas:0,horasNocturnas:0,fotoLocal:credPhotoData});
-  renderPersonalTable();
-  toast(`🪪 ${persona.nombre} agregado al vuelo`);
+  const ced=persona.cedula.replace(/\D/g,'');
+  if(ced&&personalVuelo.some(p=>String(p.cedula||'').replace(/\D/g,'')===ced)){alert(`${persona.nombre} ya está registrado en este vuelo`);return}
 
-  await postSync({
+  const fotoParaGuardar=credPhotoData, scanId=credScanId||'';
+  const local=Object.assign({},persona,{horasExtra:0,fotoLocal:fotoParaGuardar});
+  personalVuelo.push(local);
+  renderPersonalTable();renderMissions();
+  toast(`🪪 ${persona.nombre} agregado — listo para el siguiente`);
+  resetCredUI();
+  credStartCam(); // encadenar el siguiente escaneo sin esperar al servidor
+
+  // Sincronización en segundo plano (no atrasa la operación)
+  postSync({
     action:'savePersonal',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
-    inspector:U.username,posicion:sPosicion,persona,photoBase64:credPhotoData
+    inspector:U.username,posicion:sPosicion,persona,scanId,photoBase64:fotoParaGuardar
+  }).then(r=>{
+    if(r&&r.success){if(r.persona)Object.assign(local,r.persona,{fotoLocal:fotoParaGuardar});return}
+    if(r&&r.code==='DUPLICADO'){const k=personalVuelo.indexOf(local);if(k>=0)personalVuelo.splice(k,1);renderPersonalTable();renderMissions();}
+    toast(`⚠️ ${persona.nombre}: ${(r&&r.message)||'falló la sincronización'}`);
   });
-
-  credPhotoData=null;
-  document.getElementById('credFormV').style.display='none';
-  document.getElementById('credStartBtn').style.display='block';
-  ['credNombre','credCedula','credEmpresa','credVigencia','credNumCred'].forEach(id=>document.getElementById(id).value='');
 }
         
 function parseVigenciaDMY(v){
@@ -2678,14 +2885,14 @@ function renderPersonalTable(){
   const hdr=document.getElementById('persTableHdr');
   if(!list)return;
   hdr.textContent=`Personal Registrado (${personalVuelo.length})`;
-  const jornadas=[['diurna','☀️ Diurna'],['tarde','🌤️ Tarde'],['nocturna','🌙 Nocturna'],['mixta','🔀 Mixta']];
   list.innerHTML=personalVuelo.map((p,i)=>{
     const status=vigenciaStatus(p.vigencia);
     const badgeTxt=status==='exp'?`⛔ Vencida ${p.vigencia||''}`:status==='warn'?`⚠️ Vence pronto ${p.vigencia||''}`:status==='ok'?`✅ Vigente ${p.vigencia||''}`:'— Sin vigencia';
     const badgeCls=status==='unknown'?'warn':status;
     const photoSrc=p.fotoLocal||toDriveThumb(p.fotoUrl)||'';
     const photoEl=photoSrc?`<img class="pers-photo" src="${photoSrc}">`:`<div class="pers-photo-ph">🪪</div>`;
-    const jornada=p.jornada||'';
+    const jornada=p.jornada||getAutoJornada();
+    const jornadaTxt=jornada==='nocturna'?'🌙 Nocturna (7:00 PM–4:59 AM)':'☀️ Diurna (5:00 AM–6:59 PM)';
     return `<div class="pers-card">
       <div class="pers-card-top">
         ${photoEl}
@@ -2706,72 +2913,125 @@ function renderPersonalTable(){
           ${POSICIONES_RAMPA.map(pos=>`<option value="${pos}" ${(p.posicionPersona||'')===pos?'selected':''}>${pos}</option>`).join('')}
         </select>
       </div>
-      <div class="pers-block-title">⏱️ Horas Extra</div>
-      <div class="pers-extra-row" style="${jornada==='mixta'?'display:none':''}">
-        <select onchange="updatePersExtra(${i},'horasExtra',this.value)">
-          ${HORAS_OPTS.map(h=>`<option value="${h}" ${String(p.horasExtra||0)===h?'selected':''}>${h==='0'?'Sin extra':h+' h'}</option>`).join('')}
+      <div class="pers-block-title">🕐 Jornada (automática)</div>
+      <span class="pers-jornada-badge ${jornada}">${jornadaTxt}</span>
+      <div class="pers-block-title">⏱️ Horas Extra Solicitadas</div>
+      <div class="pers-extra-row">
+        <select onchange="pickPersExtra(${i},this.value)">
+          ${HORAS_OPTS.map(h=>`<option value="${h}" ${String(p._hrsPend!=null?p._hrsPend:(p.horasExtra||0))===h?'selected':''}>${h==='0'?'Sin extra':h+' h'}</option>`).join('')}
         </select>
       </div>
-      <div class="pers-jornada-grid">
-        ${jornadas.map(([k,l])=>`<div class="pers-jornada-item ${jornada===k?'sel':''}" onclick="updatePersExtra(${i},'jornada','${k}')">${l}</div>`).join('')}
-      </div>
-      <div class="pers-mixta-row ${jornada==='mixta'?'visible':''}">
-        <div style="flex:1"><span class="pers-mixta-lbl">Horas Diurnas</span>
-          <select onchange="updatePersExtra(${i},'horasDiurnas',this.value)">
-            ${HORAS_OPTS.map(h=>`<option value="${h}" ${String(p.horasDiurnas||0)===h?'selected':''}>${h} h</option>`).join('')}
-          </select>
-        </div>
-        <div style="flex:1"><span class="pers-mixta-lbl">Horas Nocturnas</span>
-          <select onchange="updatePersExtra(${i},'horasNocturnas',this.value)">
-            ${HORAS_OPTS.map(h=>`<option value="${h}" ${String(p.horasNocturnas||0)===h?'selected':''}>${h} h</option>`).join('')}
-          </select>
-        </div>
-      </div>
+      ${otFormHtml(p,i)}
+      ${p._hrsPend==null?otBadgeHtml(p):''}
     </div>`;
   }).join('');
 }
 
-async function updatePersExtra(i,field,value){
-  const p=personalVuelo[i];if(!p)return;
-  if(field==='jornada'){
-    p.jornada=value;
-    if(value==='mixta'){
-      p.horasDiurnas=p.horasDiurnas||0;p.horasNocturnas=p.horasNocturnas||0;
-      p.horasExtra=Math.min((parseFloat(p.horasDiurnas)||0)+(parseFloat(p.horasNocturnas)||0),4);
-    }
-  }else if(field==='horasDiurnas'||field==='horasNocturnas'){
-    p[field]=parseFloat(value)||0;
-    const total=(parseFloat(p.horasDiurnas)||0)+(parseFloat(p.horasNocturnas)||0);
-    if(total>4)alert('El máximo de horas extra por persona es 4. Ajuste los valores.');
-    p.horasExtra=Math.min(total,4);
-  }else if(field==='horasExtra'){
-    p.horasExtra=parseFloat(value)||0;
+// v2.3: al elegir horas extra se pide "Aprobada por" y, si son más de 2 h, justificación
+const OT_JUSTIF_DESDE=2;
+function otFormHtml(p,i){
+  const h=p._hrsPend!=null?p._hrsPend:Number(p.horasExtra)||0;
+  if(!(h>0))return '';
+  const editing=p._hrsPend!=null;
+  if(!editing){
+    return `<div style="color:#94a3b8;font-size:10.5px;margin:-2px 0 6px">Aprobada por: <strong style="color:#cbd5e1">${esc(p.aprobadoPor||'—')}</strong>${p.justificacion?` · ${esc(p.justificacion)}`:''} <a onclick="editPersExtra(${i})" style="color:#a78bfa;cursor:pointer;margin-left:4px">Editar</a></div>`;
   }
-  renderPersonalTable();
-  await postSync({
-    action:'updatePersonalHoras',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
-    nombre:p.nombre,horasExtra:p.horasExtra,jornada:p.jornada||'',
-    horasDiurnas:p.horasDiurnas||0,horasNocturnas:p.horasNocturnas||0
-  });
-  toast(`💾 Horas extra actualizadas — ${p.nombre}`);
+  const inp='width:100%;padding:9px;background:rgba(10,17,35,.7);border:1px solid rgba(139,92,246,.35);border-radius:8px;color:#fff;font-size:12px;font-family:inherit;margin-bottom:7px';
+  return `<div style="padding:10px;border-radius:9px;background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.25);margin-bottom:7px">
+    <label style="color:#c4b5fd;font-size:10.5px;font-weight:700;display:block;margin-bottom:4px">Aprobada por (nombre del supervisor) *</label>
+    <input id="otAp${i}" type="text" style="${inp}" placeholder="Nombre completo del supervisor" value="${esc(p._apPend||p.aprobadoPor||'')}" oninput="personalVuelo[${i}]._apPend=this.value">
+    ${h>OT_JUSTIF_DESDE?`<label style="color:#fbbf24;font-size:10.5px;font-weight:700;display:block;margin-bottom:4px">Justificación — más de ${OT_JUSTIF_DESDE} h *</label>
+    <textarea id="otJu${i}" style="${inp};min-height:56px;resize:vertical" placeholder="Motivo de las horas extra (p. ej. demora de la aeronave, falta de personal…)" oninput="personalVuelo[${i}]._juPend=this.value">${esc(p._juPend||p.justificacion||'')}</textarea>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <button type="button" onclick="cancelPersExtra(${i})" style="padding:9px;border-radius:8px;border:1px solid rgba(148,163,184,.3);background:transparent;color:#94a3b8;font-weight:700;font-size:12px;font-family:inherit">Cancelar</button>
+      <button type="button" onclick="submitPersExtra(${i})" style="padding:9px;border-radius:8px;border:none;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:700;font-size:12px;font-family:inherit">💾 Enviar solicitud</button>
+    </div>
+  </div>`;
+}
+function pickPersExtra(i,value){
+  const p=personalVuelo[i];if(!p)return;
+  const h=parseFloat(value)||0;
+  if(h===0){p._hrsPend=null;p._apPend=null;p._juPend=null;updatePersExtra(i,'horasExtra','0');return}
+  p._hrsPend=h;renderPersonalTable();
+  setTimeout(()=>{const e=document.getElementById('otAp'+i);if(e&&!e.value)e.focus()},50);
+}
+function editPersExtra(i){const p=personalVuelo[i];if(!p)return;p._hrsPend=Number(p.horasExtra)||0;renderPersonalTable()}
+function cancelPersExtra(i){const p=personalVuelo[i];if(!p)return;p._hrsPend=null;p._apPend=null;p._juPend=null;renderPersonalTable()}
+function submitPersExtra(i){
+  const p=personalVuelo[i];if(!p)return;
+  const h=p._hrsPend;
+  const ap=(document.getElementById('otAp'+i)||{}).value||'';
+  const ju=(document.getElementById('otJu'+i)||{}).value||'';
+  if(ap.trim().length<3){alert('Indique el nombre del supervisor que aprueba la hora extra.');return}
+  if(ap.trim().toLowerCase()===String(p.nombre||'').trim().toLowerCase()){alert('La hora extra no puede ser aprobada por la misma persona que la recibe.');return}
+  if(h>OT_JUSTIF_DESDE&&ju.trim().length<15){alert(`Para más de ${OT_JUSTIF_DESDE} h debe justificar el motivo (mínimo 15 caracteres).`);return}
+  updatePersExtra(i,'horasExtra',String(h),ap.trim(),h>OT_JUSTIF_DESDE?ju.trim():'');
 }
 
-  async function updatePersPosicion(i,value){
+// v2.3: estado de la hora extra calculado por el servidor
+const ESTADO_LABEL={RECHAZADA:'EXTRA EN REVISIÓN'};
+function limpiarMotivo(t){return String(t||'').replace(/\s*\(preliminar[^)]*\)/gi,'').trim()}
+function estadoLabel(e){const k=String(e||'').toUpperCase();return ESTADO_LABEL[k]||k}
+function otBadgeHtml(p){
+  const est=String(p.estadoExtra||'').toUpperCase();
+  if(!(Number(p.horasExtra)>0)||!est||est==='SIN EXTRA')return '';
+  const C={'REVISIÓN':['#60a5fa','rgba(59,130,246,.12)','🔎'],APROBADA:['#34d399','rgba(52,211,153,.12)','✅'],AJUSTADA:['#fbbf24','rgba(251,191,36,.12)','⚠️'],RECHAZADA:['#f87171','rgba(239,68,68,.12)','🔎']}[est]||['#94a3b8','rgba(148,163,184,.1)','⏳'];
+  const enRev=est==='RECHAZADA';
+  const prelim=!enRev&&String(p.validacion||'').toUpperCase()!=='FINAL';
+  return `<div style="margin-top:2px;padding:8px 10px;border-radius:8px;background:${C[1]};border:1px solid ${C[0]}55">
+    <div style="color:${C[0]};font-size:11.5px;font-weight:700">${C[2]} ${estadoLabel(est)} · ${enRev?`Solicitadas: ${Number(p.horasExtra)||0} h`:`Aprobadas: ${Number(p.horasAprobadas)||0} h de ${Number(p.horasExtra)||0} h`}${prelim?' <span style="color:#94a3b8;font-weight:600">(preliminar)</span>':''}</div>
+    ${p.motivoValidacion?`<div style="color:#cbd5e1;font-size:10.5px;line-height:1.45;margin-top:3px">${esc(limpiarMotivo(p.motivoValidacion))}</div>`:''}
+  </div>`;
+}
+
+async function updatePersExtra(i,field,value,aprobadoPor,justificacion){
   const p=personalVuelo[i];if(!p)return;
-  p.posicionPersona=value;
-  await postSync({
-    action:'updatePersonalPosicion',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
-    nombre:p.nombre,posicionPersona:value
+  const prev={h:p.horasExtra,ap:p.aprobadoPor,ju:p.justificacion};
+  p.horasExtra=parseFloat(value)||0;
+  p.aprobadoPor=p.horasExtra>0?(aprobadoPor||''):'';p.justificacion=p.horasExtra>0?(justificacion||''):'';
+  p._hrsPend=null;p._apPend=null;p._juPend=null;
+  p.estadoExtra='';renderPersonalTable();
+  const r=await postSync({
+    action:'updatePersonalHoras',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
+    nombre:p.nombre,cedula:p.cedula,horasExtra:p.horasExtra,aprobadoPor:p.aprobadoPor,justificacion:p.justificacion
   });
-  toast(`📍 Posición actualizada — ${p.nombre}`);
+  if(!r||!r.success){
+    p.horasExtra=prev.h;p.aprobadoPor=prev.ap;p.justificacion=prev.ju;renderPersonalTable();
+    alert('⚠️ No se pudo registrar la solicitud: '+((r&&r.message)||'error de red'));return;
+  }
+  if(r.reg){
+    p.horasAprobadas=r.reg.aprobadas;p.estadoExtra=r.reg.estado;
+    p.motivoValidacion=r.reg.motivo;p.validacion=r.reg.validacion;
+  }
+  renderPersonalTable();
+  const est=(r.reg&&r.reg.estado)||'';
+  toast(est==='APROBADA'?`✅ Extra comprobada — ${p.nombre}`:est==='RECHAZADA'?`🔎 Extra en revisión — ${p.nombre}`:est==='AJUSTADA'?`⚠️ Extra ajustada — ${p.nombre}`:`💾 Solicitud registrada — ${p.nombre}`);
+}
+
+async function updatePersPosicion(i,value){
+  const p=personalVuelo[i];if(!p)return;
+  const prevValue=p.posicionPersona;
+  p.posicionPersona=value;
+  renderMissions();
+  const r=await postSync({
+    action:'updatePersonalPosicion',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
+    nombre:p.nombre,cedula:p.cedula,posicionPersona:value
+  });
+  if(r&&r.success){
+    toast(r.warning?`⚠️ ${r.warning}`:`📍 Posición actualizada — ${p.nombre}`);
+  }else{
+    p.posicionPersona=prevValue; // revertir en UI si el backend falló
+    renderPersonalTable();renderMissions();
+    alert('⚠️ No se pudo guardar la posición: '+(r&&r.message?r.message:'error desconocido'));
+  }
 }
   
 
 function delPersonal(i){
   const p=personalVuelo[i];if(!p)return;
   if(!confirm(`¿Quitar a ${p.nombre} de este vuelo?`))return;
-  postSync({action:'deletePersonal',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,nombre:p.nombre});
-  personalVuelo.splice(i,1);renderPersonalTable();
+  postSync({action:'deletePersonal',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,nombre:p.nombre,cedula:p.cedula});
+  personalVuelo.splice(i,1);renderPersonalTable();renderMissions();
 }
 
 async function loadPersonalForFlight(){
@@ -2779,13 +3039,14 @@ async function loadPersonalForFlight(){
   const r=await postSync({action:'getPersonalList',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS});
   if(r&&r.success&&Array.isArray(r.rows))personalVuelo=r.rows;
   renderPersonalTable();
+  renderMissions();
 }
 
 // ── MODAL UTILS ──
 function openM(id){
   if(id==='mEquip')renderFlota();
   if(id==='mSvc')renderBillingList();
-    if(id==='mFinal'){buildFinalSummary();initFinalSignatures();}
+    if(id==='mFinal'){buildFinalSummary();initFinalSignatures();loadOtReview();}
   if(id==='mCancel'){
     document.getElementById('cancelConfirmStep').style.display='block';
     document.getElementById('cancelFormStep').classList.remove('visible');
@@ -2794,7 +3055,10 @@ function openM(id){
   }
   document.getElementById(id).classList.add('open');
 }
-function closeM(id){document.getElementById(id).classList.remove('open')}
+function closeM(id){
+  document.getElementById(id).classList.remove('open');
+  if(id==='mEquip'&&document.getElementById('sI').classList.contains('active'))renderMissions();
+}
 function ovClose(e,id){if(e.target===document.getElementById(id))closeM(id)}
 
 // ── MISC ──
@@ -2806,7 +3070,7 @@ function logout(){if(confirm('¿Cerrar sesión?')){stopCam();sessionStorage.remo
 function newReport(){
   sA='';sT='';sF='';sOrigen='';sDestino='';sPosicion='';fTS='';CPS=[];photos={};beaconOff=null;incData=null;segData=null;
   clearAlerts();stopCam();chatMsgStore={};chatTarget='';eqSolTipo='';urgVal='';
-  billingItems=[];cancelConfirmed=false;cancelMotivo='';
+  billingItems=[];cancelConfirmed=false;cancelMotivo='';personalVuelo=[];
   _plantaExtraMin=0;noAirlineSupervisorFlag=false;firmaFinalData=null;
   if(coopesaInt){clearInterval(coopesaInt);coopesaInt=null}
   if(tiempoPosInt){clearInterval(tiempoPosInt);tiempoPosInt=null}
@@ -2928,7 +3192,8 @@ function renderBillingList(){
   if(!wrap||!list)return;
   if(billingItems.length===0){wrap.style.display='none';return}
   wrap.style.display='block';
-  const total=billingItems.reduce((s,i)=>s+(i.amount||0),0);
+  const total=billingItems.reduce((s,i)=>s+(i.hideAmount?0:(i.amount||0)),0);
+  const hasHidden=billingItems.some(i=>i.hideAmount);
   list.innerHTML=billingItems.map((item,idx)=>`
     <div class="billing-item">
       <div class="billing-icon">${item.icon}</div>
@@ -2936,10 +3201,11 @@ function renderBillingList(){
         <div class="billing-name">${item.name}</div>
         <div class="billing-detail">${item.detail||''} · ${item.timestamp}</div>
       </div>
-      <div class="billing-amount">$${(item.amount||0).toFixed(2)}</div>
+      <div class="billing-amount">${item.hideAmount?'⏱️ Registrado':'$'+(item.amount||0).toFixed(2)}</div>
       <button class="billing-del" onclick="delBillingItem(${idx})">✕</button>
     </div>`).join('');
-  const td=document.getElementById('billingTotalDisplay');if(td)td.textContent=`$${total.toFixed(2)}`;
+  const td=document.getElementById('billingTotalDisplay');
+  if(td)td.textContent=`$${total.toFixed(2)}${hasHidden?' + excedentes':''}`;
 }
 
 function delBillingItem(idx){billingItems.splice(idx,1);renderBillingList();updateSvcBadge()}
@@ -3028,9 +3294,10 @@ function showCancelledCompletion(cd,total){
   const allItems=[...billingItems,{icon:'❌',name:'Operación Disponible (Cancelado)',detail:`Disponibilidad + Personal ${cd.tiempoPos}`,amount:total}];
   if(allItems.length>0){
     document.getElementById('cSvcCard').style.display='block';
-    document.getElementById('cSvcContent').innerHTML=allItems.map(i=>`<div class="sum-row"><span class="sum-lab">${i.icon} ${i.name}</span><span class="sum-val">$${(i.amount||0).toFixed(2)}</span></div>`).join('');
-    const grandTotal=allItems.reduce((s,i)=>s+(i.amount||0),0)+(billingItems.reduce((s,i)=>s+(i.amount||0),0));
-    document.getElementById('cSvcTotal').textContent=`$${grandTotal.toFixed(2)}`;
+    document.getElementById('cSvcContent').innerHTML=allItems.map(i=>`<div class="sum-row"><span class="sum-lab">${i.icon} ${i.name}</span><span class="sum-val">${i.hideAmount?(i.detail||'Ver factura'):'$'+(i.amount||0).toFixed(2)}</span></div>`).join('');
+    const grandTotal=allItems.reduce((s,i)=>s+(i.hideAmount?0:(i.amount||0)),0)+(billingItems.reduce((s,i)=>s+(i.hideAmount?0:(i.amount||0)),0));
+    const hasHidden=allItems.some(i=>i.hideAmount);
+    document.getElementById('cSvcTotal').textContent=`$${grandTotal.toFixed(2)}${hasHidden?' + excedentes':''}`;
   }
   // update title to show cancelled
   document.querySelector('.comp-icon').textContent='❌';
@@ -3217,8 +3484,8 @@ function buildFinalSummary(){
   const pending=CPS.filter(c=>!c.optional&&!(photos[c.key]&&photos[c.key].length>0));
   let ph=0;for(const k in photos)(photos[k]||[]).forEach(p=>{if(p.photo)ph++});
 
-        // Planta eléctrica — tiempo excedido
-// Planta eléctrica y Aire Acondicionado — tiempo excedido (automático)
+// Planta eléctrica y Aire Acondicionado — cierre automático si nadie los cerró antes
+  autoCloseGpuAndAC('Finalizar Reporte');
   autoAddExcessCharges();
 
   // summary rows
@@ -3247,13 +3514,86 @@ function buildFinalSummary(){
   }else{bb.style.display='none'}
 }
 
+// v2.3: revisión de horas extra al cierre (no atrasa la operación: solo corre al finalizar)
+let otReview=null, estadoSalida='';
+function pickSalida(v){
+  estadoSalida=v;
+  [['salidaATiempo','A TIEMPO','#34d399'],['salidaDelay','DELAY','#fbbf24']].forEach(([id,val,c])=>{
+    const b=document.getElementById(id);const on=val===v;
+    b.style.borderColor=on?c:'rgba(148,163,184,.25)';b.style.background=on?c+'22':'rgba(10,17,35,.6)';b.style.color=on?c:'#cbd5e1';
+  });
+  renderOtReview();
+}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function loadOtReview(){
+  otReview=null;estadoSalida='';
+  ['salidaATiempo','salidaDelay'].forEach(id=>{const b=document.getElementById(id);if(b){b.style.borderColor='rgba(148,163,184,.25)';b.style.background='rgba(10,17,35,.6)';b.style.color='#cbd5e1'}});
+  document.getElementById('salidaWarn').style.display='none';
+  const body=document.getElementById('otReviewBody');
+  body.innerHTML='⏳ Validando personal y horas extra…';
+  const r=await postSync({action:'reviewFlightOvertime',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS});
+  if(!r||!r.success){
+    body.innerHTML=`<div style="color:#fbbf24">⚠️ No se pudo cargar la revisión (${esc((r&&r.message)||'sin conexión')}). Las horas extra se validarán igualmente en el cierre diario.</div>`;
+    return;
+  }
+  otReview=r;
+  renderOtReview();
+}
+function renderOtReview(){
+  const body=document.getElementById('otReviewBody');
+  const r=otReview;
+  const conExtraLocal=personalVuelo.filter(p=>Number(p.horasExtra)>0);
+  const w=document.getElementById('salidaWarn');
+  if(estadoSalida==='A TIEMPO'&&conExtraLocal.length){
+    w.style.display='block';
+    w.innerHTML=`🔎 <strong>Vuelo a tiempo con horas extra solicitadas</strong> (${conExtraLocal.map(p=>esc(p.nombre)).join(', ')}). Si el vuelo sale a tiempo no deberían existir horas extra: todas quedarán <strong>EN REVISIÓN</strong> por supervisión y RR. HH.`;
+  }else w.style.display='none';
+  if(!r)return;
+  const enRevision=estadoSalida==='A TIEMPO';
+  const per=(r.personas||[]).map(p=>(enRevision&&p.solicitadas>0&&(p.estado==='APROBADA'||p.estado==='AJUSTADA'))?Object.assign({},p,{estado:'REVISIÓN',motivo:'Vuelo A TIEMPO: requiere revisión. '+p.motivo}):p);
+  const iss=(r.issues||[]).slice();
+  if(enRevision&&per.some(p=>p.solicitadas>0))iss.unshift({nivel:'alto',texto:'Vuelo reportado A TIEMPO con horas extra solicitadas: todas las horas extra de este vuelo quedan en REVISIÓN.'});
+  const col={APROBADA:'#34d399',AJUSTADA:'#fbbf24',RECHAZADA:'#f87171','REVISIÓN':'#60a5fa'};
+  let h=`<div style="color:#cbd5e1;margin-bottom:8px"><strong style="color:#fff">${per.length}</strong> persona(s) escaneada(s) en este vuelo · Para tener derecho a horas extra cada persona debe estar escaneada en al menos <strong style="color:#fff">${r.minVuelos} vuelos</strong> del día (tope ${r.maxExtra} h/día).</div>`;
+  if(iss.length){
+    h+=`<div style="margin-bottom:10px">`+iss.map(i=>`<div style="padding:8px 10px;margin-bottom:6px;border-radius:8px;background:${i.nivel==='alto'?'rgba(239,68,68,.12)':'rgba(245,158,11,.1)'};border-left:3px solid ${i.nivel==='alto'?'#ef4444':'#f59e0b'};color:${i.nivel==='alto'?'#fecaca':'#fde68a'};font-size:11.5px;line-height:1.45">${i.nivel==='alto'?'🚨':'⚠️'} ${esc(i.texto)}</div>`).join('')+`</div>`;
+  }else{
+    h+=`<div style="color:#6ee7b7;margin-bottom:10px">✅ Sin advertencias en este vuelo.</div>`;
+  }
+  const conExtra=per.filter(p=>p.solicitadas>0);
+  if(conExtra.length){
+    h+=`<div style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:4px 0 6px">Horas extra solicitadas (resultado preliminar)</div>`;
+    h+=conExtra.map(p=>`<div style="padding:7px 0;border-bottom:1px solid rgba(148,163,184,.12)">
+      <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#fff;font-weight:700;font-size:12px">${esc(p.nombre)} <span style="color:#64748b;font-weight:600">· ${esc(p.rol||'—')} · ${p.vuelosHoy} vuelo(s) hoy</span></span><span style="color:${col[p.estado]||'#94a3b8'};font-weight:800;font-size:12px;white-space:nowrap">${p.estado==='RECHAZADA'?`${p.solicitadas} h solicitadas`:`${p.aprobadas}/${p.solicitadas} h`}</span></div>
+      <div style="color:${col[p.estado]||'#94a3b8'};font-size:11px;margin-top:2px">${esc(estadoLabel(p.estado))} — ${esc(limpiarMotivo(p.motivo))}</div>
+      <div style="color:#94a3b8;font-size:10.5px;margin-top:2px">Aprobada por: <strong style="color:#cbd5e1">${esc(p.aprobadoPor||'—')}</strong>${p.justificacion?` · Justificación: ${esc(p.justificacion)}`:''}</div>
+    </div>`).join('');
+  }
+  body.innerHTML=h;
+}
+
 function confirmFinalReport(){
+  if(!estadoSalida){
+    alert('Antes de cerrar el reporte indique si el vuelo está saliendo A TIEMPO o con DELAY.');
+    document.getElementById('salidaBox').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const per=(otReview&&otReview.personas)||[];
+  postSync({
+    action:'saveOvertimeAck',airline:sA,flightType:sT,flightNumber:sF,flightTimestamp:fTS,
+    inspector:U.username,posicion:sPosicion,
+    ack:{
+      estadoSalida,personal:per.length||personalVuelo.length,personalCompleto:true,aceptaAdvertencias:true,
+      solicitadas:per.reduce((s,p)=>s+(+p.solicitadas||0),0),aprobadas:per.reduce((s,p)=>s+(+p.aprobadas||0),0),
+      advertencias:((otReview&&otReview.issues)||[]).map(i=>i.texto).concat(estadoSalida==='A TIEMPO'&&per.some(p=>p.solicitadas>0)?['Vuelo A TIEMPO con horas extra: en revisión']:[])
+    }
+  });
   const obs=document.getElementById('finalObs').value.trim();
   closeM('mFinal');
   finalizeInsp(obs);
 }
 
-console.log('✈️ Turnaround Check v6');
+console.log('✈️ Turnaround Check v6 — HTML v2.4 (EXTRA EN REVISIÓN)');
 </script>
 </body>
 </html>
