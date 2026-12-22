@@ -107,7 +107,7 @@ body{font-family:'Syne',sans-serif;background:#050816;color:#e2e8f0;min-height:1
 
 /* DETAIL PANEL */
 .card-detail{max-height:0;overflow:hidden;transition:max-height .38s ease;border-top:0 solid transparent}
-.report-card.expanded .card-detail{max-height:3000px;border-top:1px solid rgba(59,130,246,0.12);padding:0 13px 13px}
+.report-card.expanded .card-detail{max-height:none;overflow:visible;border-top:1px solid rgba(59,130,246,0.12);padding:0 13px 13px}
 
 .det-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px;margin-bottom:12px}
 .det-item{background:rgba(18,28,52,0.5);border:1px solid rgba(59,130,246,0.1);border-radius:9px;padding:8px 10px}
@@ -686,6 +686,7 @@ function buildCard(r,i){
         </div>
       </div>
       <div class="card-detail">
+        <div class="action-top" style="padding-top:11px" onclick="event.stopPropagation()">${actionHtml}</div>
         <div class="det-grid">
           <div class="det-item"><div class="det-lbl">Aerolínea</div><div class="det-val">${esc(name)}</div></div>
           <div class="det-item"><div class="det-lbl">Tipo</div><div class="det-val">${r.flightType||'–'}</div></div>
@@ -700,7 +701,6 @@ function buildCard(r,i){
         ${svcBlock}
         ${galBlock}
         ${cpBlock}
-        ${actionHtml}
       </div>
     </div>`;
 }
